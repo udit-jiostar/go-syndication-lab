@@ -1,0 +1,23 @@
+package main
+
+import (
+	"errors"
+	"fmt"
+)
+
+func label(title string) (string, error) {
+	if title == "" {
+		// TODO: Replace this return with an empty label and a helpful error.
+		return "Now showing: ", nil
+	}
+	return "Now showing: " + title, nil
+}
+
+func main() {
+	message, err := label("")
+	if err != nil {
+		fmt.Println("Cannot list:", err)
+		return
+	}
+	fmt.Println(message)
+}

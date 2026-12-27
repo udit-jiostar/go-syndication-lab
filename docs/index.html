@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your first Go program · Go Syndication Lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><span class="logo" data-icon="code"></span>Go Syndication Lab</div>
+<button id="setup" data-icon="terminal">Local setup</button>
+<button id="theme" aria-pressed="false" data-icon="moon" aria-label="Toggle dark mode"></button>
+</div></header>
+<div class="wrap layout">
+<aside>
+<button id="outline" aria-expanded="false" aria-controls="path" data-icon="list">Course path</button>
+<div id="path">
+<h2>Course path</h2>
+<dl class="lesson-progress" aria-label="Lesson 1.1 progress">
+<div><dt>Reading</dt><dd id="reading-progress">Unread</dd></div>
+<div><dt>Practice</dt><dd id="practice-progress">Unconfirmed</dd></div>
+<div><dt>Assessment</dt><dd id="assessment-progress">Unattempted</dd></div>
+</dl>
+<p id="legacy-note" class="state-note" hidden>The revised quick check has a separate score. <button id="dismiss-legacy" type="button">Dismiss</button></p>
+<nav class="course-path" aria-label="Course path">
+<details class="module" open>
+<summary>1 · Run and reason about small programs</summary>
+<ul>
+<li><a class="course-unit" href="#start" aria-current="page"><span class="unit-id">1.1</span>Your first Go program</a></li>
+<li><button class="course-unit" type="button" data-unit="1.2" data-title="Values and variables">
+<span class="unit-id">1.2</span><span>Values and variables <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Use strings, numbers, booleans, zero values, constants, <code>var</code>, <code>:=</code> and reassignment. Fix a type mismatch.</p><h3>Repository activity</h3><p>Identify a string setting in <code>config/sky_integration_config.go</code>.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="1.3" data-title="Decisions">
+<span class="unit-id">1.3</span><span>Decisions <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Trace comparisons, boolean conditions, branches and early returns.</p><h3>Repository activity</h3><p>Find the missing-title condition in <code>middleware/sky_catalog_validation_middleware.go</code>.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="1.4" data-title="Functions and errors">
+<span class="unit-id">1.4</span><span>Functions and errors <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Write a function returning a label and an error. Handle both outcomes.</p><h3>Repository activity</h3><p>Find the difference between rejecting one item and rejecting unreadable feed data.</p></template></li>
+</ul>
+</details>
+<details class="module">
+<summary>2 · Read and change catalog data</summary>
+<ul>
+<li><button class="course-unit" type="button" data-unit="2.1" data-title="Structs">
+<span class="unit-id">2.1</span><span>Structs <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Model a title inside an item. Read nested fields and predict missing values.</p><h3>Repository activity</h3><p>Find the feed, channel, item and title types in <code>dto/sky_integration/sky_integration_catalog_feed.go</code>.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="2.2" data-title="Collections">
+<span class="unit-id">2.2</span><span>Collections <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Compare arrays, slices and maps. Use <code>range</code>, append and lookup to keep valid items in order.</p><h3>Repository activity</h3><p>Trace the collection of accepted items in the validator.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="2.3" data-title="Pointers and panics">
+<span class="unit-id">2.3</span><span>Pointers and panics <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Compare copies and pointers, guard <code>nil</code>, and trace a controlled panic to its source line.</p><h3>Repository activity</h3><p>Find an optional asset identifier in the feed types and how a caller checks it.</p></template></li>
+</ul>
+</details>
+<details class="module">
+<summary>3 · Reproduce and fix a regression</summary>
+<ul>
+<li><button class="course-unit" type="button" data-unit="3.1" data-title="Modules and packages">
+<span class="unit-id">3.1</span><span>Modules and packages <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Trace a module path into imports. Explain dependencies, <code>go.sum</code>, package boundaries and build targets.</p><h3>Repository activity</h3><p>Compare root <code>go.mod</code>, root program and commands in <code>cmd/</code>.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="3.2" data-title="Unit tests">
+<span class="unit-id">3.2</span><span>Unit tests <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Write a small <code>TestXxx</code> in an adjacent <code>_test.go</code> file, read a failure and rerun a single case.</p><h3>Repository activity</h3><p>Compare the middleware source with <code>middleware/sky_catalog_validation_middleware_test.go</code>.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="3.3" data-title="Debugging a bug report">
+<span class="unit-id">3.3</span><span>Debugging a bug report <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Use table-driven cases, a breakpoint, variables, stepping and the call stack. Verify a narrow fix and rerun the suite.</p><h3>Repository activity</h3><p>Locate one regression case in <code>adapter/sky/adapter_test.go</code> and identify its setup and assertions.</p></template></li>
+</ul>
+</details>
+<details class="module">
+<summary>4 · Understand the feed boundary</summary>
+<ul>
+<li><button class="course-unit" type="button" data-unit="4.1" data-title="JSON and XML">
+<span class="unit-id">4.1</span><span>JSON and XML <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Decode fictional input and encode XML. Explain tags, namespaces, optional fields and malformed data.</p><h3>Repository activity</h3><p>Compare feed types to <code>dto/sky_integration/schema/</code>.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="4.2" data-title="Methods and interfaces">
+<span class="unit-id">4.2</span><span>Methods and interfaces <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Compare value and pointer receivers. Define a small interface from a caller&#x27;s needs.</p><h3>Repository activity</h3><p>Follow selection in <code>adapter/adapter.go</code> into <code>adapter/sky/adapter.go</code>.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="4.3" data-title="Mapping and configuration">
+<span class="unit-id">4.3</span><span>Mapping and configuration <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Explain the difference between eligibility, mapping and validation. Test a fallback.</p><h3>Repository activity</h3><p>Relate <code>config/sky_integration_config.go</code>, <code>utils/sky_data_mapper.go</code> and the Sky adapter.</p></template></li>
+</ul>
+</details>
+<details class="module">
+<summary>5 · Own a Sky change</summary>
+<ul>
+<li><button class="course-unit" type="button" data-unit="5.1" data-title="Entry points and configuration">
+<span class="unit-id">5.1</span><span>Entry points and configuration <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Draw a path from startup to integration selection. Distinguish standalone tools from the running service.</p><h3>Repository activity</h3><p>Start at root <code>main.go</code>. Compare commands under <code>cmd/</code> and trace the adapter selector.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="5.2" data-title="Adapter and feed">
+<span class="unit-id">5.2</span><span>Adapter and feed <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Trace one field from content to a feed item. Compare a movie and an episode.</p><h3>Repository activity</h3><p>Read the Sky adapter alongside its tests and the XML types.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="5.3" data-title="Synchronisation">
+<span class="unit-id">5.3</span><span>Synchronisation <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Trace insert, replacement and removal. Test that an unrelated item survives.</p><h3>Repository activity</h3><p>Follow <code>feed_synchroniser/feed_synchroniser.go</code> into <code>feed_synchroniser/sky/impl.go</code> and adjacent <code>impl_test.go</code>.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="5.4" data-title="Middleware">
+<span class="unit-id">5.4</span><span>Middleware <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Explain when validation runs, why an item was dropped and how that differs from a feed error.</p><h3>Repository activity</h3><p>Follow middleware application from the synchroniser into the Sky validator and its tests.</p></template></li>
+<li><button class="course-unit" type="button" data-unit="5.5" data-title="Review-ready fix">
+<span class="unit-id">5.5</span><span>Review-ready fix <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Reproduce a simulated duplicate after an update, isolate the cause and protect unaffected data.</p><h3>Repository activity</h3><p>Identify the smallest relevant test package and adjacent coverage.</p></template></li>
+</ul>
+</details>
+<details class="module">
+<summary>6 · Follow-up topics on demand</summary>
+<ul>
+<li><button class="course-unit" type="button" data-unit="6" data-title="Follow-up topics on demand">
+<span class="unit-id">6</span><span>Choose a topic when needed <small class="planned">Planned</small></span>
+</button>
+<template><h3>Outcome</h3><p>Introduce context and cancellation, goroutines, channels, concurrency tests, mocking, profiling and operational debugging when a task requires them.</p>
+<h3>Repository activity</h3><p>Start with a reproduced symptom and finish with a tested change tied to the task.</p></template></li>
+</ul>
+</details>
+</nav>
+<div class="goal"><span data-icon="flag"></span><div><small>FIRST MILESTONE</small>Sky catalog integration</div></div>
+</div>
+</aside>
+<main>
+<div class="hero">
+<div class="meta"><strong>LESSON 1.1</strong><span data-icon="clock">Self-paced</span></div>
+<h1>Your first Go program</h1>
+<p>Print a catalog title and learn how a Go program starts.</p>
+</div>
+<nav class="tabs" aria-label="Lesson steps">
+<a href="#start" data-icon="book" aria-current="location">Learn</a>
+<a href="#practice" data-icon="terminal">Practice</a>
+<a href="#quick-check" data-icon="quiz">Quick check</a>
+</nav>
+<p id="storage-note" class="state-note" role="status" hidden></p>
+<p class="resume"><a id="resume" hidden></a></p>
+<p id="copy-status" class="visually-hidden" role="status"></p>
+<p id="bookmark-status" class="visually-hidden" role="status"></p>
+<div class="lesson-panel" id="learn-panel">
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="start" tabindex="-1">Start here</h2>
+<button class="bookmark" type="button" data-bookmark="start" aria-pressed="false" aria-label="Bookmark this section, Start here">Bookmark this section</button>
+</div>
+<p>A catalog entry needs a title. Today you&#x27;ll print one, find out how Go starts your program and build a file you can run again. By the end you should be able to rename a Go file safely, diagnose a missing entry point and explain why a program still prints an old title after you edit the source.</p>
+<p>You&#x27;ll need VS Code, a terminal and Go. You can stop after any experiment and bookmark the next heading. No knowledge of compilers, testing or the private service is required.</p>
+</div>
+<nav class="contents" aria-label="On this page">
+<h3>On this page</h3>
+<ul>
+<li><a href="#start">Start here</a></li>
+<li><a href="#setup-section">Setup</a></li>
+<li><a href="#from-text">From text to a running program</a></li>
+<li><a href="#read-program">Read the program</a></li>
+<li><a href="#run">Run</a></li>
+<li><a href="#build">Keep an executable</a></li>
+<li><a href="#break">Break one thing at a time</a></li>
+<li><a href="#files">Three files beginners ask about</a></li>
+<li><a href="#visit">Visit the repository</a></li>
+</ul>
+</nav>
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="setup-section" tabindex="-1">Setup</h2>
+<button class="bookmark" type="button" data-bookmark="setup-section" aria-pressed="false" aria-label="Bookmark this section, Setup">Bookmark this section</button>
+</div>
+<p>Open the lab repository in VS Code with <strong>File → Open Folder</strong>. The Explorer should show <code>README.md</code> and <code>docs/</code>. A terminal lets you type commands. The shell is the program that interprets them. Choose <strong>Terminal → New Terminal</strong>. Run one line at a time.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>pwd
+go version
+</code></pre>
+</div>
+<ul>
+<li><code>pwd</code> means print working directory. It shows where commands look for files. Expect a path ending in <code>go-syndication-lab</code>. If it differs, open the project folder and start a fresh terminal there.</li>
+<li><code>go</code> starts the Go command-line tool. <code>version</code> asks which installation the terminal found. Expect something like <code>go version go1.23.0 darwin/arm64</code>. The last part identifies the operating system and processor. Your values can differ.</li>
+<li>If the shell says “command not found”, follow <a href="https://go.dev/doc/install">Install Go</a>, reopen VS Code and check again. Use Go 1.20 or newer for this lab. In Extensions, install <strong>Go</strong> by the Go Team for editing support. It helps with navigation and formatting. The terminal runs Go independently.</li>
+</ul>
+<p>In Explorer create a folder named <code>_work</code> at the lab root, then a folder called <code>first</code> inside it. Create an empty file named <code>main.go</code> there. Use a fresh folder if you&#x27;ve already saved work there. The underscore is a lab choice to keep practice copies separate. Git ignores this folder. Save before running a command.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>cd _work/first
+pwd
+</code></pre>
+</div>
+<p><code>cd</code> changes the terminal&#x27;s current directory. <code>_work/first</code> is a path from the repository root. The slash separates folder names. Success usually produces no text. Verify the new path ends in <code>_work/first</code>. If the shell can&#x27;t find it, check spelling, capitalization and your starting folder. All Learn commands below run here. If you made a fresh folder with a different name, substitute that path in the <code>cd</code> command. On Windows PowerShell, <code>pwd</code> and <code>cd</code> also work.</p>
+</div>
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="from-text" tabindex="-1">From text to a running program</h2>
+<button class="bookmark" type="button" data-bookmark="from-text" aria-pressed="false" aria-label="Bookmark this section, From text to a running program">Bookmark this section</button>
+</div>
+<p>A source file is text you edit. A compiler checks the code and translates it into instructions. A linker joins the compiled pieces into an <strong>executable</strong>, a file the operating system can start. A <strong>process</strong> is a running instance of that program.</p>
+<p>When you run a Python script with the Python interpreter, Python handles execution for you. In Go, one command can build and launch your program. You can also keep the executable for later.</p>
+<details>
+<summary>Explore further — What does statically typed mean?</summary>
+<p>Go knows the type of a variable before the program runs. It can figure out a type from a value. If you later try to put a number into a string variable, the compiler catches it.</p>
+</details>
+<p class="later">Later in <button type="button" class="inline-link" data-preview="1.2">1.2 Values and variables</button> — predict the type Go infers and see what a type mismatch looks like.</p>
+</div>
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="read-program" tabindex="-1">Read the program</h2>
+<button class="bookmark" type="button" data-bookmark="read-program" aria-pressed="false" aria-label="Bookmark this section, Read the program">Bookmark this section</button>
+</div>
+<p>Save this exact text in <code>main.go</code>. Predict what the terminal will display. Where does the space before the movie name come from?</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="file">main.go</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<div class="listing">
+<div class="gutter" aria-label="Code annotations"><button type="button" data-line="1" aria-label="Explain line 1, package main" aria-controls="line-note" aria-pressed="false">1</button>
+<span aria-hidden="true">2</span>
+<button type="button" data-line="3" aria-label="Explain line 3, import" aria-controls="line-note" aria-pressed="false">3</button>
+<span aria-hidden="true">4</span>
+<button type="button" data-line="5" aria-label="Explain line 5, func main" aria-controls="line-note" aria-pressed="false">5</button>
+<button type="button" data-line="6" aria-label="Explain line 6, title" aria-controls="line-note" aria-pressed="false">6</button>
+<button type="button" data-line="7" aria-label="Explain line 7, Println" aria-controls="line-note" aria-pressed="false">7</button>
+<button type="button" data-line="8" aria-label="Explain line 8, closing brace" aria-controls="line-note" aria-pressed="false">8</button></div>
+<pre id="source" data-copy-text><code><span class="kw">package</span> main
+
+<span class="kw">import</span> <span class="str">"fmt"</span>
+
+<span class="kw">func</span> <span class="fn">main</span>() {
+	title := <span class="str">"Moonlight Express"</span>
+	fmt.<span class="fn">Println</span>(<span class="str">"Now showing:"</span>, title)
+}
+</code></pre>
+</div>
+</div>
+<p id="line-note" class="line-note" role="status">Choose a line number to see its explanation.</p>
+<details>
+<summary>Explain all lines</summary>
+<ol class="annotations">
+<li value="1" id="line-1">A package groups Go files that belong together, usually in one directory. Every Go source file needs a package declaration before imports or functions. Comments can precede it. The name <code>main</code> identifies a package intended to build as a program.</li>
+<li value="2" id="line-2">Blank lines separate ideas for readability. Go&#x27;s formatter takes care of spacing.</li>
+<li value="3" id="line-3"><code>import</code> makes another package available to this file. <code>&quot;fmt&quot;</code> is the quoted import path of the formatting package in Go&#x27;s standard library. It comes with Go. Remove the import while keeping its use and Go won&#x27;t know what <code>fmt</code> means.</li>
+<li value="4" id="line-4">Blank lines separate ideas for readability. Go&#x27;s formatter takes care of spacing.</li>
+<li value="5" id="line-5"><code>func</code> declares a function, a named block of work. Go calls <code>main</code> after package initialization, when Go sets up the packages the program uses. The empty parentheses mean it takes no arguments. No result type follows them because it returns no value. The opening brace starts the body. Unlike a Java entry method, this function needs no surrounding class.</li>
+<li value="6" id="line-6"><code>title</code> is a local variable, a name for a value in this function. <code>:=</code> is one operator. It declares a variable and sets its first value. The double quotes make the text a string, so Go infers the type <code>string</code>. The quotes are not printed.</li>
+<li value="7" id="line-7">The dot selects <code>Println</code> from <code>fmt</code>. Its capital P matters. Parentheses call it. The comma separates two arguments. The colon inside the quotes is ordinary text. The second argument reads the value of <code>title</code>. <code>Println</code> puts a space between the arguments and ends the line. The capital letter makes the name available outside its package. Lesson 3.1 explains package visibility.</li>
+<li value="8" id="line-8">The closing brace ends the function. When <code>main</code> returns, this program finishes. Indentation helps humans read it. Braces define the block.</li>
+</ol>
+</details>
+<details>
+<summary>Must all three names match?</summary>
+<p>No. The file could be <code>catalog.go</code>. The executable package needs the name <code>main</code>, and that package needs one entry function named <code>main</code> with no arguments or return values. A reusable package can have a different name and generally has no entry function. One executable package can span several files. </p>
+</details>
+<details>
+<summary>Why can&#x27;t I just write a print call at the top like Python?</summary>
+<p>Go permits declarations at package level. A standalone call like this belongs inside a function. Moving the call above <code>func main()</code> gives a syntax error about a statement outside a function body.</p>
+</details>
+<details>
+<summary>Why not use = everywhere?</summary>
+<p><code>=</code> assigns to an existing variable. Inside this function, replacing the first <code>:=</code> with <code>=</code> leaves <code>title</code> undefined. After the declaration you can write <code>title = &quot;Green Comet&quot;</code> on its own line to change the value. A second <code>title :=</code> in the same block by itself declares nothing new. Short declarations work inside functions. Scope is the part of the code where a name is available.</p>
+</details>
+<p class="later">Later in <button type="button" class="inline-link" data-preview="1.2">1.2 Values and variables</button> — when to use <code>=</code> and what scope means.</p>
+<p class="later">Later in <button type="button" class="inline-link" data-preview="3.1">3.1 Modules and packages</button> — how Go groups files and which names a package exports.</p>
+</div>
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="run" tabindex="-1">Run</h2>
+<button class="bookmark" type="button" data-bookmark="run" aria-pressed="false" aria-label="Bookmark this section, Run">Bookmark this section</button>
+</div>
+<p>From <code>_work/first</code>, after saving the file, run this command.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>go run main.go
+</code></pre>
+</div>
+<p><code>go</code> invokes the tool. <code>run</code> asks it to compile, link and start a program. <code>main.go</code> selects this particular source file in the working directory. Go uses a temporary executable and may cache compiled pieces. You won&#x27;t see a new program file in your folder. If Go reports that it can&#x27;t find the file, check <code>pwd</code>, save the file and verify the extension in Explorer.</p>
+<details>
+<summary>Reveal output</summary>
+<pre class="output">Now showing: Moonlight Express</pre>
+</details>
+<p>There is a single space after the colon because you passed two arguments. <strong>Experiment — Is a name the same as text?</strong> Keep the original print call and add a second call, <code>fmt.Println(&quot;Now showing:&quot;, &quot;title&quot;)</code>, immediately below it inside the braces. Predict, save and rerun.</p>
+<details>
+<summary>Reveal prediction</summary>
+<p>The first line prints the movie name. The second prints <code>Now showing: title</code>. Quotes make the second argument literal text. Now remove the original print call and rerun. Go reports <code>declared and not used: title</code> because the quoted text no longer reads the variable. Restore the original program and verify that it prints just the movie name with its label.</p>
+</details>
+<p class="checkpoint"><strong>Stopping point.</strong> The restored program prints one line with the movie name.</p>
+</div>
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="build" tabindex="-1">Keep an executable</h2>
+<button class="bookmark" type="button" data-bookmark="build" aria-pressed="false" aria-label="Bookmark this section, Keep an executable">Bookmark this section</button>
+</div>
+<p>In <code>_work/first</code>, run these lines one by one. Use the fresh practice directory because a build replaces an existing file with the chosen output name.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>go build -o catalog main.go
+./catalog
+</code></pre>
+</div>
+<ul>
+<li><code>build</code> compiles and links the program, then stops. The flag <code>-o</code> sets the output path. The next word, <code>catalog</code>, is the name you chose. The final argument is the source file. Success is usually silent. Look for <code>catalog</code> in Explorer.</li>
+<li><code>./</code> tells the shell to look in the current directory. <code>catalog</code> is the executable. Starting it prints the same line as before. Typing the name alone can fail because shells normally search a configured list of directories, called PATH.</li>
+<li>On Windows PowerShell choose <code>go build -o catalog.exe main.go</code> and launch <code>.\catalog.exe</code>. The extension identifies the Windows executable and the backslash separates path components.</li>
+</ul>
+<p><strong>Experiment — Did the binary change?</strong> A binary here means the executable. Change only the title to <code>Green Comet</code> and save. Run <code>./catalog</code>, then <code>go run main.go</code>. Guess both outputs first.</p>
+<details>
+<summary>Reveal prediction</summary>
+<p>The saved binary still prints Moonlight Express. The run command builds the edited program and prints Green Comet. Rebuild with the same build command and launch again to see Green Comet from both. Restore the original title, save, and rebuild again if you want the saved executable to match the restored source. A saved executable targets a particular platform. It can run on a compatible machine without the Go compiler for this example.</p>
+</details>
+<p class="checkpoint"><strong>Stopping point.</strong> You can predict what the saved executable prints before and after rebuilding.</p>
+</div>
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="break" tabindex="-1">Break one thing at a time</h2>
+<button class="bookmark" type="button" data-bookmark="break" aria-pressed="false" aria-label="Bookmark this section, Break one thing at a time">Bookmark this section</button>
+</div>
+<p>Start each row with the original working file. Save, run the indicated command, read the message and restore the original before the next row. Keep VS Code from silently fixing the example by checking the saved text. Exact diagnostic wording may vary.</p>
+<ol class="experiments">
+<li>
+<p>Rename the file to <code>catalog.go</code> in Explorer.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>go run catalog.go
+</code></pre>
+</div>
+<details>
+<summary>Reveal prediction and repair</summary>
+<p>It still prints the same title. Only the file argument changed.</p>
+<p>Rename it back. Run <code>go run main.go</code>.</p>
+</details>
+</li>
+<li>
+<p>Delete the first line.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>go run main.go
+</code></pre>
+</div>
+<details>
+<summary>Reveal prediction and repair</summary>
+<p>The parser expected <code>package</code> and found <code>import</code>. It reports where it noticed something was missing.</p>
+<p>Restore <code>package main</code> above the import and rerun.</p>
+</details>
+</li>
+<li>
+<p>Change the first line to <code>package catalog</code>.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>go run main.go
+</code></pre>
+</div>
+<details>
+<summary>Reveal prediction and repair</summary>
+<p>A package called catalog can be valid Go, but the run command requires a main package.</p>
+<p>Restore the package name and rerun.</p>
+</details>
+</li>
+<li>
+<p>Change only <code>func main()</code> to <code>func start()</code>.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>go run main.go
+</code></pre>
+</div>
+<details>
+<summary>Reveal prediction and repair</summary>
+<p>The build can&#x27;t find the entry function. The linker may give no file or line.</p>
+<p>Change the function name back and rerun.</p>
+</details>
+</li>
+<li>
+<p>On line 6 replace <code>:=</code> with <code>=</code>.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>go run main.go
+</code></pre>
+</div>
+<details>
+<summary>Reveal prediction and repair</summary>
+<p>Go cannot find a declaration for title. See the diagnostic below.</p>
+<p>Restore <code>:=</code>, save and rerun until the original line prints.</p>
+</details>
+</li>
+</ol>
+<h4>Read the diagnostic</h4>
+<p>In the last experiment you may see <code>./main.go:6:2: undefined: title</code>. The first part identifies the file. The numbers identify line 6 and column 2 with the original tab indentation. The final words explain what&#x27;s wrong. A later complaint on line 7 can have the same cause. Fix the first relevant message and check again. In VS Code use <strong>Go → Go to Line/Column</strong> and enter <code>6:2</code>. A build failure happens before your program starts. A panic happens while it runs.</p>
+<p class="later">Later in <button type="button" class="inline-link" data-preview="2.3">2.3 Pointers and panics</button> — how to trace a panic back to the line where it happened.</p>
+<p class="checkpoint"><strong>Stopping point.</strong> Restore the original file. Continue when each repaired run prints the original catalog line.</p>
+</div>
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="files" tabindex="-1">Three files beginners ask about</h2>
+<button class="bookmark" type="button" data-bookmark="files" aria-pressed="false" aria-label="Bookmark this section, Three files beginners ask about">Bookmark this section</button>
+</div>
+<details>
+<summary>Is main.go special?</summary>
+<p>It&#x27;s a convention for finding the entry point. The package and function determine whether Go can start the program.</p>
+</details>
+<details>
+<summary>Where did go.mod come from?</summary>
+<p>A module groups packages that share a module path and dependency information. Its root contains <code>go.mod</code>. Think of the project metadata and dependency role of Python&#x27;s pyproject.toml. A module does not create a Python-style virtual environment. Our lab supplies the file. Running one named file with only standard-library imports works even without one. Working with a whole package uses the lab&#x27;s module in these exercises.</p>
+</details>
+<details>
+<summary>Should I run go mod init?</summary>
+<p>No. In a fresh, independent project, <code>go mod init example.com/titles</code> asks Go&#x27;s module tools (<code>mod</code>) to initialize (<code>init</code>) a new <code>go.mod</code> here. The last argument is a sample module path, the prefix for imports inside that project. Expect a new file and a creation message. Running it again where a module already exists reports that the file exists. Don&#x27;t create a nested module for this exercise.</p>
+</details>
+<details>
+<summary>Do I need movie_test.go?</summary>
+<p>No. The Go test tool uses files ending in <code>_test.go</code> to check behavior. Normal builds exclude them. A test can catch a regression, which means a change broke something that used to work. You&#x27;ll run a provided check today.</p>
+</details>
+<p class="later">Later in <button type="button" class="inline-link" data-preview="3.1">3.1 Modules and packages</button> — how module paths and package folders fit together.</p>
+<p class="later">Later in <button type="button" class="inline-link" data-preview="3.2">3.2 Unit tests</button> — how to write checks in <code>_test.go</code> files and rerun a single case.</p>
+</div>
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="visit" tabindex="-1">Visit the repository</h2>
+<button class="bookmark" type="button" data-bookmark="visit" aria-pressed="false" aria-label="Bookmark this section, Visit the repository">Bookmark this section</button>
+</div>
+<p>Optional, read-only. In a separate VS Code window open the local content-syndication checkout. Use <strong>Quick Open</strong> (Command+P on macOS) to find root <code>main.go</code> and then <code>cmd/catalogvalidate/main.go</code>. Search each for <code>package main</code> and <code>func main()</code>. Why don&#x27;t the two entry points clash?</p>
+<details>
+<summary>Reveal prediction</summary>
+<p>They live in different directories and build as separate programs. You can recognize where each starts without yet understanding everything it calls. Don&#x27;t start the service or copy its code.</p>
+</details>
+<p class="later">Later in <button type="button" class="inline-link" data-preview="5.1">5.1 Entry points and configuration</button> — how startup reaches the Sky integration.</p>
+<h4>Recap</h4>
+<p>Explain the difference between a filename, executable package and entry function. Predict which command runs the latest source and which launches the last saved build. If either is unclear, revisit the matching experiment.</p>
+<p>When a catalog command behaves unexpectedly, start by finding which program ran and whether it was built from the source you just edited.</p>
+<p class="checkpoint"><strong>Stopping point.</strong> You can explain which names Go requires and which file a command uses.</p>
+<div class="actions"><button class="toggle" id="mark-read" type="button" aria-pressed="false">Mark as read</button>
+<a class="primary" href="#practice">Try the exercise →</a></div>
+</div>
+</div>
+<div class="lesson-panel" id="practice-panel">
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="practice" tabindex="-1">Print a catalog card</h2>
+<button class="bookmark" type="button" data-bookmark="practice" aria-pressed="false" aria-label="Bookmark this section, Print a catalog card">Bookmark this section</button>
+</div>
+<p>Start a new VS Code terminal at the lab root. Keep the earlier example in its own directory. If you skipped Learn, visit <a href="#setup-section">Setup</a> to check Go and create <code>_work</code>. You can skip creating <code>first/main.go</code> for this exercise. In Explorer, copy the entire <code>exercises/01-first-program</code> folder into <code>_work</code>. You should have <code>_work/01-first-program/movie.go</code> and <code>movie_test.go</code>. If you already have a copy, continue there or choose a new name and adjust the path below. Edit only your copy of <code>movie.go</code>. This keeps your attempts separate from the starter and the solution.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>cd _work/01-first-program
+go run movie.go
+</code></pre>
+</div>
+<p>The first command changes into the copied folder. If it fails, check your terminal is at the lab root and that the folder contains both files. The second command compiles and runs the named file. The starter prints one line, <code>Welcome to Sky Catalog</code>. First, change that greeting to something else, save, rerun and restore it. Now produce exactly these three lines using the formatting package and a variable for the movie title.</p>
+<pre class="output">Welcome to Sky Catalog
+Movie: The Silent Mountain
+Status: Available</pre>
+<p>Starter folder path, relative to the lab root.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="file">Starter folder</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>exercises/01-first-program</code></pre>
+</div>
+<p class="checkpoint"><strong>Stopping point.</strong> Your copy runs and you can change the greeting. Restore it and check the untouched starter before you add the remaining lines.</p>
+</div>
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="test" tabindex="-1">See a test fail before you fix it</h2>
+<button class="bookmark" type="button" data-bookmark="test" aria-pressed="false" aria-label="Bookmark this section, See a test fail before you fix it">Bookmark this section</button>
+</div>
+<p>In the same folder run this command before adding the two missing lines.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>go test -tags challenge .
+</code></pre>
+</div>
+<ul>
+<li><code>test</code> compiles the package with its tests and runs them. <code>-tags</code> selects optional files marked with the following label. <code>challenge</code> is our lab&#x27;s label for the supplied check. This lets you opt into a check the untouched starter is expected to fail. The test starts with the build constraint <code>//go:build challenge</code>, a special comment that tells Go when to include this file. The final dot selects the current package.</li>
+<li>The test calls your program and compares the printed lines with an expected example. Look for <code>FAIL</code>, the example name, the actual output under <code>got:</code> and the expected output under <code>want:</code>. This is a test failure. Your program ran, but its behavior didn’t match the check. If you see “no test files”, check the tag and the copied filename. If you see “build failed”, fix the first compiler message before comparing output.</li>
+<li>The checker looks at printed output. It can&#x27;t tell whether you used a title variable. Check that yourself. No need to edit the test or understand its syntax yet.</li>
+</ul>
+<p>If you already fixed your copy, use a fresh copy in another folder under <code>_work/</code> to see the original failure. Keep your working edit.</p>
+<details>
+<summary>Hint 1 · Count the output lines</summary>
+<p>Count the output lines. Each call to <code>fmt.Println</code> ends a line. Keep the greeting and add two calls inside the braces.</p>
+<details>
+<summary>Hint 2 · Declare and print the title</summary>
+<p>Declare <code>title</code> with <code>:=</code>. Pass <code>&quot;Movie:&quot;</code> and the variable as separate arguments. The final line can be a single quoted string.</p>
+</details>
+</details>
+<details>
+<summary>Reveal solution — movie.go</summary>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="file">movie.go</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>package main
+
+import &quot;fmt&quot;
+
+func main() {
+	title := &quot;The Silent Mountain&quot;
+	fmt.Println(&quot;Welcome to Sky Catalog&quot;)
+	fmt.Println(&quot;Movie:&quot;, title)
+	fmt.Println(&quot;Status: Available&quot;)
+}
+</code></pre>
+</div>
+<p>The name <code>title</code> explains what the value means. Using a separate argument lets Println supply the space. If you also add a space inside <code>&quot;Movie: &quot;</code>, you&#x27;ll see two spaces. A clear name and three ordinary print calls are enough for this task.</p>
+<p>Reference folder path, relative to the lab root.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="file">Reference folder</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>solutions/01-first-program</code></pre>
+</div>
+</details>
+<p class="checkpoint"><strong>Stopping point.</strong> Find the actual and expected output in the failing test before you make the repair.</p>
+</div>
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="verify" tabindex="-1">Verify your edit</h2>
+<button class="bookmark" type="button" data-bookmark="verify" aria-pressed="false" aria-label="Bookmark this section, Verify your edit">Bookmark this section</button>
+</div>
+<p>Stay in <code>_work/01-first-program</code>. Save your work and run these commands separately.</p>
+<div class="editor" data-copy-block>
+<div class="bar"><span data-icon="terminal">Terminal</span><button type="button" data-icon="copy" data-copy>Copy</button></div>
+<pre data-copy-text><code>gofmt -w movie.go
+go test -tags challenge .
+go build -o movie-card movie.go
+./movie-card
+</code></pre>
+</div>
+<ul>
+<li><code>gofmt</code> is Go&#x27;s source formatter. <code>-w</code> writes the formatting back to the named file. It normally prints nothing. Inspect the file in VS Code. Formatting doesn&#x27;t repair incorrect output.</li>
+<li>Repeat the same check. Expect <code>ok</code> and the package path. If the result says <code>(cached)</code>, Go reused a successful result. Compare the lines, capitalization and spaces on failure.</li>
+<li>Build the named file into <code>movie-card</code> and launch it from the current directory. Expect the three lines above. On Windows use <code>movie-card.exe</code> as the output name and <code>.\movie-card.exe</code> to launch it.</li>
+</ul>
+<p><strong>Self-check</strong> Can you point to the declaration of title, the package and the function Go starts? Did the test fail before the change and pass afterwards? Did the binary print all three lines?</p>
+<p>If the executable still shows an old result, repeat the build after saving and check that you launched the file from this folder. The site cannot run Go or verify your local work.</p>
+<p class="checkpoint"><strong>Stopping point.</strong> The test reports <code>ok</code> and your executable prints all three lines.</p>
+<label class="practice-confirm"><input id="practice-confirm" type="checkbox"> I ran the tests and verified the executable</label>
+<p><a class="primary" href="#quick-check">Take the quick check →</a> You can continue even if practice is unfinished.</p>
+</div>
+</div>
+<div class="lesson-panel" id="check-panel">
+<div class="lesson-section">
+<div class="section-heading">
+<h2 id="quick-check" tabindex="-1">Quick check</h2>
+<button class="bookmark" type="button" data-bookmark="quick-check" aria-pressed="false" aria-label="Bookmark this section, Quick check">Bookmark this section</button>
+</div>
+<p>Choose one answer for each question. You can revisit any section and retry whenever you like.</p>
+<p id="quiz-progress">Assessment unattempted</p>
+<form id="quiz" novalidate>
+<fieldset data-answer="B">
+<legend>1. You rename main.go to film.go and run <code>go run film.go</code>. Everything inside is unchanged.</legend>
+<label><input type="radio" name="q1" value="A"> <span>Missing main.go.</span></label>
+<label><input type="radio" name="q1" value="B"> <span>Same output.</span></label>
+<label><input type="radio" name="q1" value="C"> <span>Must rename the function to film.</span></label>
+<p class="feedback" hidden></p>
+<a class="revisit" href="#read-program" hidden>Revisit Read the program</a>
+<template data-feedback="A">Go accepts the named source file.</template>
+<template data-feedback="B">The executable package and entry point are unchanged.</template>
+<template data-feedback="C">A function named film would lose the entry point if it replaced main.</template>
+</fieldset>
+<fieldset data-answer="A">
+<legend>2. A file has <code>package listings</code> and <code>func main()</code>. Why does <code>go run</code> on this file reject it?</legend>
+<label><input type="radio" name="q2" value="A"> <span>Wrong package for an executable.</span></label>
+<label><input type="radio" name="q2" value="B"> <span>Folder must be called main.</span></label>
+<label><input type="radio" name="q2" value="C"> <span>Missing test file.</span></label>
+<p class="feedback" hidden></p>
+<a class="revisit" href="#break" hidden>Revisit Break one thing</a>
+<template data-feedback="A">The package declaration must name main for a program.</template>
+<template data-feedback="B">Folder names need not match the executable package.</template>
+<template data-feedback="C">Tests are optional and excluded from normal runs.</template>
+</fieldset>
+<fieldset data-answer="C">
+<legend>3. The package is main. Its only function is <code>func start()</code>. Which single change makes it runnable?</legend>
+<label><input type="radio" name="q3" value="A"> <span>Rename the file main.go.</span></label>
+<label><input type="radio" name="q3" value="B"> <span>Add a module.</span></label>
+<label><input type="radio" name="q3" value="C"> <span>Rename start to main.</span></label>
+<p class="feedback" hidden></p>
+<a class="revisit" href="#break" hidden>Revisit Break one thing</a>
+<template data-feedback="A">Filenames do not define functions.</template>
+<template data-feedback="B">Module metadata cannot create an entry point.</template>
+<template data-feedback="C">Go can now find the required zero-argument entry function.</template>
+</fieldset>
+<fieldset data-answer="B">
+<legend>4. Complete the first declaration inside main. No variable exists yet.</legend>
+<label><input type="radio" name="q4" value="A"> <span><code>title = &quot;Orbit&quot;</code></span></label>
+<label><input type="radio" name="q4" value="B"> <span><code>title := &quot;Orbit&quot;</code></span></label>
+<label><input type="radio" name="q4" value="C"> <span><code>&quot;title&quot; := &quot;Orbit&quot;</code></span></label>
+<p class="feedback" hidden></p>
+<a class="revisit" href="#read-program" hidden>Revisit Read the program</a>
+<template data-feedback="A">Assignment needs a declared name.</template>
+<template data-feedback="B">The short declaration creates a string variable and initializes it.</template>
+<template data-feedback="C">A quoted string is a value, not a variable name.</template>
+</fieldset>
+<fieldset data-answer="A">
+<legend>5. After <code>title := &quot;Orbit&quot;</code>, what does <code>fmt.Println(&quot;Film:&quot;, &quot;title&quot;)</code> print? Assume the variable is used elsewhere too.</legend>
+<label><input type="radio" name="q5" value="A"> <span><code>Film: title</code></span></label>
+<label><input type="radio" name="q5" value="B"> <span><code>Film: Orbit</code></span></label>
+<label><input type="radio" name="q5" value="C"> <span><code>Film:title</code></span></label>
+<p class="feedback" hidden></p>
+<a class="revisit" href="#run" hidden>Revisit Run</a>
+<template data-feedback="A">The quotes make title literal text and Println separates arguments.</template>
+<template data-feedback="B">Remove the quotes around title to read its value.</template>
+<template data-feedback="C">Println adds a space between arguments.</template>
+</fieldset>
+<fieldset data-answer="C">
+<legend>6. You build catalog with title A, edit and save title B, run <code>go run main.go</code> and then <code>./catalog</code>. Which titles appear in order?</legend>
+<label><input type="radio" name="q6" value="A"> <span>A then</span></label>
+<label><input type="radio" name="q6" value="B"> <span>B. B then</span></label>
+<label><input type="radio" name="q6" value="C"> <span>C. B then A.</span></label>
+<p class="feedback" hidden></p>
+<a class="revisit" href="#build" hidden>Revisit Keep an executable</a>
+<template data-feedback="A">The run command sees the new source first.</template>
+<template data-feedback="B">Running the source doesn&#x27;t overwrite the saved executable.</template>
+<template data-feedback="C">The run uses B and the previously built file still contains A.</template>
+</fieldset>
+<fieldset data-answer="A">
+<legend>7. You want a reusable program called listing. Which command creates it?</legend>
+<label><input type="radio" name="q7" value="A"> <span><code>go build -o listing main.go</code></span></label>
+<label><input type="radio" name="q7" value="B"> <span><code>go run main.go</code></span></label>
+<label><input type="radio" name="q7" value="C"> <span><code>./listing</code></span></label>
+<p class="feedback" hidden></p>
+<a class="revisit" href="#build" hidden>Revisit Keep an executable</a>
+<template data-feedback="A">The output flag names the executable.</template>
+<template data-feedback="B">Run uses a temporary program.</template>
+<template data-feedback="C">This launches an existing executable.</template>
+</fieldset>
+<fieldset data-answer="B">
+<legend>8. You see <code>./movie.go:7:2: undefined: title</code>. Where should you begin?</legend>
+<label><input type="radio" name="q8" value="A"> <span>Edit line 2 of the test.</span></label>
+<label><input type="radio" name="q8" value="B"> <span>Inspect line 7 of movie.go and the variable declaration above it.</span></label>
+<label><input type="radio" name="q8" value="C"> <span>Rebuild the old binary without edits.</span></label>
+<p class="feedback" hidden></p>
+<a class="revisit" href="#break" hidden>Revisit Break one thing</a>
+<template data-feedback="A">The 2 is a column, and the message names movie.go.</template>
+<template data-feedback="B">Check scope and spelling at the reported use.</template>
+<template data-feedback="C">Identical broken source will fail again.</template>
+</fieldset>
+<fieldset data-answer="C">
+<legend>9. You are working inside a lab module with go.mod at its root. You add a second exercise package. What should you normally do?</legend>
+<label><input type="radio" name="q9" value="A"> <span>Initialize another module for every file.</span></label>
+<label><input type="radio" name="q9" value="B"> <span>Copy go.mod beside each package.</span></label>
+<label><input type="radio" name="q9" value="C"> <span>Use the existing module.</span></label>
+<p class="feedback" hidden></p>
+<a class="revisit" href="#files" hidden>Revisit Three files</a>
+<template data-feedback="A">Modules group packages, not individual files.</template>
+<template data-feedback="B">Another go.mod introduces a new module boundary.</template>
+<template data-feedback="C">One module can contain multiple packages.</template>
+</fieldset>
+<fieldset data-answer="A">
+<legend>10. The program runs. The check shows one line under got and three under want. What next?</legend>
+<label><input type="radio" name="q10" value="A"> <span>Add the missing output and rerun the same test.</span></label>
+<label><input type="radio" name="q10" value="B"> <span>Rename the test so it stops running.</span></label>
+<label><input type="radio" name="q10" value="C"> <span>Install Go again.</span></label>
+<p class="feedback" hidden></p>
+<a class="revisit" href="#test" hidden>Revisit See a test fail</a>
+<template data-feedback="A">The check identified missing behavior.</template>
+<template data-feedback="B">Hiding the test leaves the bug.</template>
+<template data-feedback="C">Go already built and ran the check.</template>
+</fieldset>
+<div class="actions">
+<button class="primary" type="submit">Check answers</button>
+<button class="toggle" id="retry" type="button">Retry</button>
+</div>
+<p id="score" role="status" tabindex="-1"></p>
+<p id="quiz-recap" hidden>Explain the old-binary experiment without looking. Why did the same title stay in the saved executable after you changed the source?</p>
+</form>
+<p><a href="#build">Revisit the old-binary experiment</a> or preview <button type="button" class="inline-link" data-preview="1.2">1.2 Values and variables</button>.</p>
+</div>
+</div>
+</main>
+</div>
+<dialog aria-labelledby="heading">
+<form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+<small id="kind"></small>
+<h2 id="heading"></h2>
+<div id="description"></div>
+</dialog>
+<template id="setup-preview">
+<p>Open the lab repository in VS Code and use <strong>Terminal → New Terminal</strong>. The setup section shows how to check your Go version and prepare a local practice folder.</p>
+<p><a href="#setup-section" data-close-dialog>Go to the setup section</a></p>
+</template>
+</body>
+</html>

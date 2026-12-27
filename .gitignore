@@ -1,0 +1,28 @@
+# Local machine and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local settings and Python preview caches
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+
+# Go builds, test binaries, debugger output and coverage
+/bin/
+*.test
+*.test.exe
+__debug_bin*
+coverage.out
+coverage.html
+*.prof
+
+# Personal practice copies and private notes
+/_work/
+/LEARNING_NOTES.md
